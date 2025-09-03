@@ -48,6 +48,7 @@ class OnboardingPage extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20.0),
                         child: ButtonWidget(
+                          text: "Get Started ->",
                           onPressed: () => Navigator.push(
                             context,
                             MaterialPageRoute(

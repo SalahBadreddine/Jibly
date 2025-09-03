@@ -17,13 +17,33 @@ class KtextStyles {
 
   static TextStyle buttonText = GoogleFonts.inter(
     color: AppColors.whiteColor,
-    fontSize: 15,
-    fontWeight: FontWeight.normal,
+    fontSize: 17,
+    fontWeight: FontWeight.w600,
   );
 
-  static TextStyle roleText =  GoogleFonts.montserrat(
+  static TextStyle roleText = GoogleFonts.montserrat(
     color: AppColors.whiteColor,
     fontSize: 18,
     fontWeight: FontWeight.bold,
+  );
+
+  static TextStyle hintText = GoogleFonts.montserrat(
+    color: AppColors.whiteColor.withOpacity(0.6),
+    fontSize: 16,
+    fontWeight: FontWeight.normal,
+  );
+
+  static TextStyle UnderlinedhintText = GoogleFonts.montserrat(
+    color: AppColors.whiteColor.withOpacity(0.6),
+    fontSize: 16,
+    fontWeight: FontWeight.normal,
+    decoration: TextDecoration.underline,
+    decorationColor: AppColors.whiteColor.withOpacity(0.6),
+  );
+
+  static TextStyle smalldescription = GoogleFonts.montserrat(
+    color: AppColors.whiteColor.withOpacity(0.6),
+    fontSize: 13,
+    fontWeight: FontWeight.normal,
   );
 }

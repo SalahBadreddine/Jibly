@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
+import 'package:jibly/views/pages/signup_page.dart';
 import 'package:jibly/views/widgets/hexacon_icon.dart';
 
 class SelectRolePage extends StatelessWidget {
@@ -68,7 +69,16 @@ class SelectRolePage extends StatelessWidget {
                           child: Material(
                             color: Colors.transparent,
                             child: InkWell(
-                              onTap: () {},
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) {
+                                      return SignupPage();
+                                    },
+                                  ),
+                                );
+                              },
                               borderRadius: BorderRadius.circular(10),
                               splashColor: const Color(
                                 0xFFC977D6,
