@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
+import 'package:jibly/views/pages/login_page.dart';
 import 'package:jibly/views/widgets/authentication_options_widget.dart';
 import 'package:jibly/views/widgets/authentication_textfield_widget.dart';
 import 'package:jibly/views/widgets/button_widget.dart';
@@ -70,22 +71,40 @@ class _SignupPageState extends State<SignupPage> {
                       style: KtextStyles.smalldescription,
                       textAlign: TextAlign.center,
                     ),
-                    SizedBox(height: 15),
-                    Center(
-                      child: RichText(
-                        text: TextSpan(
-                          text: "Are you registered? ",
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Are you registered?",
                           style: KtextStyles.smalldescription,
-                          children: [
-                            TextSpan(
-                              text: "Log in",
-                              style: TextStyle(color: AppColors.yellowColor),
-                            ),
-                          ],
                         ),
-                      ),
+                        SizedBox(width: 3),
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            padding: EdgeInsets.symmetric(vertical: 10),
+                            minimumSize: Size(0, 0),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return LoginPage();
+                                },
+                              ),
+                            );
+                          },
+                          child: Text(
+                            "Log in",
+                            style: GoogleFonts.inter(
+                              color: AppColors.yellowColor,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    SizedBox(height: 15),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
