@@ -89,9 +89,7 @@ class _SignupPageState extends State<SignupPage> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) {
-                                  return LoginPage();
-                                },
+                                builder: (context) => const LoginPage(),
                               ),
                             );
                           },
@@ -116,7 +114,7 @@ class _SignupPageState extends State<SignupPage> {
                         Text(
                           "or",
                           style: GoogleFonts.inter(
-                            color: AppColors.whiteColor.withOpacity(0.6),
+                            color: AppColors.translucentWhite,
                             fontSize: 14,
                           ),
                         ),

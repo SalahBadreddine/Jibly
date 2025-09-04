@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
+import 'package:jibly/views/pages/Client/dashboard_page.dart';
 import 'package:jibly/views/widgets/arrow_back_widget.dart';
 import 'package:jibly/views/widgets/authentication_options_widget.dart';
 import 'package:jibly/views/widgets/authentication_textfield_widget.dart';
@@ -29,7 +30,10 @@ class _LoginPageState extends State<LoginPage> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20.0,
+                vertical: 10,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -59,7 +63,17 @@ class _LoginPageState extends State<LoginPage> {
                         hintText: "******",
                       ),
                       SizedBox(height: 40),
-                      ButtonWidget(text: "Log In", onPressed: () {}),
+                      ButtonWidget(
+                        text: "Log In",
+                        // temporarily access to dashboard
+                        onPressed: () {
+                          Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(builder: (context) => DashboardPage()),
+                            (Route<dynamic> route) => false, 
+                          );
+                        },
+                      ),
                     ],
                   ),
                   Row(
@@ -73,7 +87,7 @@ class _LoginPageState extends State<LoginPage> {
                       Text(
                         "or",
                         style: GoogleFonts.inter(
-                          color: AppColors.whiteColor.withOpacity(0.6),
+                          color: AppColors.translucentWhite,
                           fontSize: 14,
                         ),
                       ),
@@ -102,7 +116,7 @@ class _LoginPageState extends State<LoginPage> {
                         image: "assets/images/facebook_logo.png",
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),

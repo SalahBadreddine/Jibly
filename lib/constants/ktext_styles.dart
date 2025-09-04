@@ -46,4 +46,16 @@ class KtextStyles {
     fontSize: 13,
     fontWeight: FontWeight.normal,
   );
+
+  static TextStyle dashboardHead = GoogleFonts.montserrat(
+    color: AppColors.whiteColor,
+    fontSize: 20,
+    fontWeight: FontWeight.bold,
+  );
+
+  static TextStyle cardTitle = GoogleFonts.montserrat(
+    color: AppColors.whiteColor,
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+  );
 }
