@@ -58,4 +58,10 @@ class KtextStyles {
     fontSize: 24,
     fontWeight: FontWeight.bold,
   );
+
+  static TextStyle dateStyle =  GoogleFonts.inter(
+    color: Color(0xFFA3A3B1),
+    fontSize: 10,
+    fontWeight: FontWeight.w500,
+  );
 }

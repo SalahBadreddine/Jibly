@@ -5,8 +5,10 @@ class AppColors {
   static const Color whiteColor = Color(0xFFFFFFFF);
   static const Color purpleColor = Color(0xFF602EA6); // to be renamed later
   static const Color pinkColor = Color(0xFFC977D6); // to be renamed later
-  static const Color yellowColor = Color(0xFFF5C343);
+  static const Color accent500 = Color(0xFFF5C343);
+  static const Color yellowDashboard = Color(0xFFF5CC45);
   static const Color blackColor = Color(0xFF000000);
   static const Color main500 = Color(0xFF7B2CBF);
+  static const Color main600 = Color(0xFF3C096C);
   static Color translucentWhite = Color(0xFFFFFFFF).withOpacity(0.6);
 }

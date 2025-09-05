@@ -96,7 +96,7 @@ class _SignupPageState extends State<SignupPage> {
                           child: Text(
                             "Log in",
                             style: GoogleFonts.inter(
-                              color: AppColors.yellowColor,
+                              color: AppColors.accent500,
                               fontSize: 13,
                             ),
                           ),
