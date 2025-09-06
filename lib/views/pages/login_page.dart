@@ -23,7 +23,8 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       body: Stack(
         children: [
-          Image.asset("assets/images/signup_background.png", fit: BoxFit.cover),
+          Image.asset("assets/images/signup_background.png", fit: BoxFit.cover, width: double.infinity,
+            height: double.infinity,),
           BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
             child: Container(color: AppColors.blurColor.withOpacity(0.5)),

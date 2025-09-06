@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
 
+//TODO: enhance this card, make it more responsive, not satisfied ...
+
 class DashboardTaskCardWidget extends StatelessWidget {
   const DashboardTaskCardWidget({
     super.key,

@@ -17,6 +17,8 @@ class OnboardingPage extends StatelessWidget {
           Image.asset(
             "assets/images/onboarding_background.png",
             fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
           ),
           BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),

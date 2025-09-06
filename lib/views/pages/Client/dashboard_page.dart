@@ -24,6 +24,8 @@ class DashboardPage extends StatelessWidget {
         Image.asset(
           "assets/images/dashboard_background.png",
           fit: BoxFit.cover,
+          width: double.infinity,
+          height: double.infinity,
         ),
         BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
@@ -112,8 +114,6 @@ class DashboardPage extends StatelessWidget {
                       child: Stack(
                         children: [
                           Container(
-                            width: 170,
-                            height: 180,
                             decoration: BoxDecoration(
                               color: AppColors.blackColor.withOpacity(0.4),
                               borderRadius: BorderRadius.circular(10),
@@ -177,7 +177,21 @@ class DashboardPage extends StatelessWidget {
                   SizedBox(height: 20),
                   Text("On going Tasks", style: KtextStyles.dashboardHead),
                   SizedBox(height: 10),
-                  DashboardTaskCardWidget(icon: services.elementAt(0)[0], destination: "Ben Aknoun", delivery: "@delivery", price: "16.00", date: "03/09/2025"),
+                  DashboardTaskCardWidget(
+                    icon: services.elementAt(0)[0],
+                    destination: "Ben Aknoun",
+                    delivery: "@delivery",
+                    price: "16.00",
+                    date: "06/09/2025",
+                  ),
+                  SizedBox(height: 10), // we may add a divider
+                  DashboardTaskCardWidget(
+                    icon: services.elementAt(1)[0],
+                    destination: "Staoueli",
+                    delivery: "@express@agency.dz",
+                    price: "27.00",
+                    date: "06/09/2025",
+                  ),
                 ],
               ),
             ),
