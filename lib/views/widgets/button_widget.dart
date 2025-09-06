@@ -71,7 +71,7 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                     ),
                   ),
                 ),
-                Text(widget.text, style: KtextStyles.buttonText),
+                Text(widget.text, style: KtextStyles.bodyEmphasized),
               ],
             ),
           ),

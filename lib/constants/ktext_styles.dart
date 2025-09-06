@@ -15,7 +15,7 @@ class KtextStyles {
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle buttonText = GoogleFonts.inter(
+  static TextStyle bodyEmphasized = GoogleFonts.inter(
     color: AppColors.whiteColor,
     fontSize: 17,
     fontWeight: FontWeight.w600,
@@ -41,6 +41,12 @@ class KtextStyles {
     decorationColor: AppColors.whiteColor.withOpacity(0.6),
   );
 
+  static TextStyle bodyRegular = GoogleFonts.roboto(
+    color: AppColors.whiteColor.withOpacity(0.6),
+    fontSize: 17,
+    fontWeight: FontWeight.w400,
+  );
+
   static TextStyle smalldescription = GoogleFonts.montserrat(
     color: AppColors.whiteColor.withOpacity(0.6),
     fontSize: 13,
@@ -59,9 +65,15 @@ class KtextStyles {
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle dateStyle =  GoogleFonts.inter(
+  static TextStyle dateStyle = GoogleFonts.inter(
     color: Color(0xFFA3A3B1),
     fontSize: 10,
+    fontWeight: FontWeight.w500,
+  );
+
+   static TextStyle fontNoteMedium = GoogleFonts.inter(
+    color: AppColors.whiteColor,
+    fontSize: 14,
     fontWeight: FontWeight.w500,
   );
 }

@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
+import 'package:jibly/views/pages/Client/new_task_page.dart';
 import 'package:jibly/views/widgets/dashboard_task_card_widget.dart';
 
 class DashboardPage extends StatelessWidget {
@@ -109,68 +110,71 @@ class DashboardPage extends StatelessWidget {
                       mainAxisSpacing: 16,
                       crossAxisSpacing: 21,
                     ),
-                    itemBuilder: (context, index) => ClipRRect(
-                      borderRadius: BorderRadiusGeometry.circular(10),
-                      child: Stack(
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: AppColors.blackColor.withOpacity(0.4),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: AppColors.whiteColor.withOpacity(0.2),
-                                width: 1,
-                              ),
-                              boxShadow: [
-                                // drop
-                                BoxShadow(
-                                  color: AppColors.blackColor.withOpacity(0.15),
-                                  blurRadius: 20,
-                                  offset: Offset(0, 20),
-                                  spreadRadius: 0,
-                                ),
-                              ],
-                            ),
-                          ),
-                          Positioned(
-                            right: -150,
-                            top: -50,
-                            child: Container(
-                              width: 145,
-                              height: 151,
+                    itemBuilder: (context, index) => GestureDetector(
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const NewTaskPage())),
+                      child: ClipRRect(
+                        borderRadius: BorderRadiusGeometry.circular(10),
+                        child: Stack(
+                          children: [
+                            Container(
                               decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: AppColors.main500,
+                                color: AppColors.blackColor.withOpacity(0.4),
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: AppColors.whiteColor.withOpacity(0.2),
+                                  width: 1,
+                                ),
                                 boxShadow: [
+                                  // drop
                                   BoxShadow(
-                                    color: AppColors.main500.withOpacity(1),
-                                    blurRadius: 120,
-                                    spreadRadius: 50,
+                                    color: AppColors.blackColor.withOpacity(0.15),
+                                    blurRadius: 20,
+                                    offset: Offset(0, 20),
+                                    spreadRadius: 0,
                                   ),
                                 ],
                               ),
                             ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(10.0),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  services.elementAt(index)[0],
+                            Positioned(
+                              right: -150,
+                              top: -50,
+                              child: Container(
+                                width: 145,
+                                height: 151,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
                                   color: AppColors.main500,
-                                  size: 60,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.main500.withOpacity(1),
+                                      blurRadius: 120,
+                                      spreadRadius: 50,
+                                    ),
+                                  ],
                                 ),
-                                SizedBox(height: 10),
-                                Text(
-                                  services.elementAt(index)[1],
-                                  style: KtextStyles.cardTitle,
-                                  textAlign: TextAlign.center,
-                                ),
-                              ],
+                              ),
                             ),
-                          ),
-                        ],
+                            Padding(
+                              padding: const EdgeInsets.all(10.0),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    services.elementAt(index)[0],
+                                    color: AppColors.main500,
+                                    size: 60,
+                                  ),
+                                  SizedBox(height: 10),
+                                  Text(
+                                    services.elementAt(index)[1],
+                                    style: KtextStyles.cardTitle,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

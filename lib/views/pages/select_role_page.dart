@@ -127,7 +127,7 @@ class SelectRolePage extends StatelessWidget {
                                   Center(
                                     child: Text(
                                       "next ->",
-                                      style: KtextStyles.buttonText,
+                                      style: KtextStyles.bodyEmphasized,
                                     ),
                                   ),
                                 ],
