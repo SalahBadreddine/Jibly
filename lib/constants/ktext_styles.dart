@@ -76,4 +76,10 @@ class KtextStyles {
     fontSize: 14,
     fontWeight: FontWeight.w500,
   );
+
+  static TextStyle fontNoteRegular= GoogleFonts.inter(
+    color: AppColors.whiteColor.withOpacity(0.6),
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+  );
 }

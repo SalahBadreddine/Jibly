@@ -5,7 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
-import 'package:jibly/views/pages/Client/new_task_page.dart';
+import 'package:jibly/views/pages/Client/new_request_page.dart';
 import 'package:jibly/views/widgets/dashboard_task_card_widget.dart';
 
 class DashboardPage extends StatelessWidget {
@@ -111,7 +111,7 @@ class DashboardPage extends StatelessWidget {
                       crossAxisSpacing: 21,
                     ),
                     itemBuilder: (context, index) => GestureDetector(
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const NewTaskPage())),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const NewRequestPage())),
                       child: ClipRRect(
                         borderRadius: BorderRadiusGeometry.circular(10),
                         child: Stack(
