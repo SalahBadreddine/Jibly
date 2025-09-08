@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
+import 'package:jibly/views/pages/Client/edit_profile_page.dart';
+import 'package:jibly/views/pages/Client/language_page.dart';
+import 'package:jibly/views/pages/Client/privacy_policy_page.dart';
 import 'package:jibly/views/widgets/arrow_back_widget.dart';
 import 'package:jibly/views/widgets/settings_card_widget.dart';
 import 'package:jibly/views/widgets/toggle_widget.dart';
@@ -42,24 +45,27 @@ class _ProfilePageState extends State<ProfilePage> {
       [
         Icons.language_outlined,
         "Language",
-        Row(
-          children: [
-            Text(
-              "English",
-              style: GoogleFonts.poppins(
-                color: AppColors.whiteColor,
-                fontSize: 12,
-                fontWeight: FontWeight.normal,
+        GestureDetector(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder:(context) => const LanguagePage(),)),
+          child: Row(
+            children: [
+              Text(
+                "English",
+                style: GoogleFonts.poppins(
+                  color: AppColors.whiteColor,
+                  fontSize: 12,
+                  fontWeight: FontWeight.normal,
+                ),
               ),
-            ),
-            SizedBox(width: 8),
-            Icon(
-              Icons.arrow_forward_ios,
-              color: AppColors.whiteColor,
-              size: 14,
-              fontWeight: FontWeight.bold,
-            ),
-          ],
+              SizedBox(width: 8),
+              Icon(
+                Icons.arrow_forward_ios,
+                color: AppColors.whiteColor,
+                size: 14,
+                fontWeight: FontWeight.bold,
+              ),
+            ],
+          ),
         ),
       ],
       [
@@ -88,11 +94,14 @@ class _ProfilePageState extends State<ProfilePage> {
       [
         Icons.privacy_tip,
         "Privacy Policy",
-        Icon(
-          Icons.arrow_forward_ios,
-          color: AppColors.whiteColor,
-          size: 14,
-          fontWeight: FontWeight.bold,
+        GestureDetector(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder:(context) => const PrivacyPolicyPage(),)),
+          child: Icon(
+            Icons.arrow_forward_ios,
+            color: AppColors.whiteColor,
+            size: 14,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ],
       [
@@ -121,8 +130,9 @@ class _ProfilePageState extends State<ProfilePage> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: Color(0xFF000C3B),
-        title: Padding(
-          padding: EdgeInsets.only(left: 8),
+        leadingWidth: 75,
+        leading: Padding(
+          padding: EdgeInsets.only(left: 20),
           child: ArrowBackWidget(),
         ),
         centerTitle: false,
@@ -132,47 +142,53 @@ class _ProfilePageState extends State<ProfilePage> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Center(
-                child: Column(
-                  children: [
-                    Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          width: 100,
-                          height: 100,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [AppColors.main500, AppColors.main700],
-                              stops: [0, 1],
+              Column(
+                children: [
+                  Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Container(
+                        width: 100,
+                        height: 100,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [AppColors.main500, AppColors.main700],
+                            stops: [0, 1],
+                          ),
+                        ),
+                      ),
+                      Container(
+                        width: 98,
+                        height: 98,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Color(0xFF1D173B),
+                        ),
+                      ),
+                      Container(
+                        width: 94,
+                        height: 94,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          image: DecorationImage(
+                            image: AssetImage("assets/images/avatar.jpg"),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        right: 0,
+                        bottom: 0,
+                        child: GestureDetector(
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => EditProfilePage(),
                             ),
                           ),
-                        ),
-                        Container(
-                          width: 98,
-                          height: 98,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Color(0xFF1D173B),
-                          ),
-                        ),
-                        Container(
-                          width: 94,
-                          height: 94,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            image: DecorationImage(
-                              image: AssetImage("assets/images/avatar.jpg"),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          right: 0,
-                          bottom: 0,
                           child: Container(
                             width: 30,
                             height: 30,
@@ -181,7 +197,10 @@ class _ProfilePageState extends State<ProfilePage> {
                               gradient: RadialGradient(
                                 radius: 5,
                                 center: Alignment(0, 4),
-                                colors: [AppColors.main600, AppColors.main500],
+                                colors: [
+                                  AppColors.main600,
+                                  AppColors.main500,
+                                ],
                               ),
                               border: Border.all(
                                 color: AppColors.whiteColor.withOpacity(0.2),
@@ -203,32 +222,32 @@ class _ProfilePageState extends State<ProfilePage> {
                             ),
                           ),
                         ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10),
+                  Text("Mohammed Amine", style: KtextStyles.dashboardHead),
+                  SizedBox(height: 40),
+                  SettingsCardWidget(settings: settings1),
+                  SizedBox(height: 20),
+                  SettingsCardWidget(settings: settings2),
+                  SizedBox(height: 40),
+                  SettingsCardWidget(
+                    settings: [
+                      [
+                        Icons.logout_outlined,
+                        "Logout",
+                        Icon(
+                          Icons.arrow_forward_ios,
+                          color: AppColors.textError,
+                          size: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ],
-                    ),
-                    SizedBox(height: 10),
-                    Text("Mohammed Amine", style: KtextStyles.dashboardHead),
-                    SizedBox(height: 40),
-                    SettingsCardWidget(settings: settings1),
-                    SizedBox(height: 20),
-                    SettingsCardWidget(settings: settings2),
-                    SizedBox(height: 40),
-                    SettingsCardWidget(
-                      settings: [
-                        [
-                          Icons.logout_outlined,
-                          "Logout",
-                          Icon(
-                            Icons.arrow_forward_ios,
-                            color: AppColors.textError,
-                            size: 14,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ],
-                      ],
-                      logout: true,
-                    ),
-                  ],
-                ),
+                    ],
+                    logout: true,
+                  ),
+                ],
               ),
             ],
           ),
