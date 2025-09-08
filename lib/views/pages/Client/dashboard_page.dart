@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
 import 'package:jibly/views/pages/Client/new_request_page.dart';
+import 'package:jibly/views/pages/Client/profile_page.dart';
 import 'package:jibly/views/widgets/dashboard_task_card_widget.dart';
 
 class DashboardPage extends StatelessWidget {
@@ -57,14 +58,17 @@ class DashboardPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Container(
-                        width: 50,
-                        height: 50,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          image: DecorationImage(
-                            image: AssetImage("assets/images/avatar.jpg"),
-                            fit: BoxFit.cover,
+                      GestureDetector(
+                        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const ProfilePage())),
+                        child: Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: DecorationImage(
+                              image: AssetImage("assets/images/avatar.jpg"),
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                       ),

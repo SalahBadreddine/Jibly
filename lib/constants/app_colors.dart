@@ -10,6 +10,9 @@ class AppColors {
   static const Color blackColor = Color(0xFF000000);
   static const Color main500 = Color(0xFF7B2CBF);
   static const Color main600 = Color(0xFF3C096C);
+  static const Color main700 = Color(0xFF2F065E);
   static const Color purplefillColor = Color(0xFF221137);
+  static const Color textError = Color(0xFFFF9999);
+  static const Color error4 = Color(0xFFDD3030);
   static Color translucentWhite = Color(0xFFFFFFFF).withOpacity(0.6);
 }
