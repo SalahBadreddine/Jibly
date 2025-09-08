@@ -53,6 +53,12 @@ class KtextStyles {
     fontWeight: FontWeight.normal,
   );
 
+   static TextStyle smalldescriptionBold = GoogleFonts.montserrat(
+    color: AppColors.whiteColor.withOpacity(0.6),
+    fontSize: 13,
+    fontWeight: FontWeight.bold,
+  );
+
   static TextStyle dashboardHead = GoogleFonts.montserrat(
     color: AppColors.whiteColor,
     fontSize: 20,

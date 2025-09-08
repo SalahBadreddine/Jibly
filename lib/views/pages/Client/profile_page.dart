@@ -5,6 +5,7 @@ import 'package:jibly/constants/ktext_styles.dart';
 import 'package:jibly/views/pages/Client/edit_profile_page.dart';
 import 'package:jibly/views/pages/Client/language_page.dart';
 import 'package:jibly/views/pages/Client/privacy_policy_page.dart';
+import 'package:jibly/views/pages/Client/task_history_page.dart';
 import 'package:jibly/views/widgets/arrow_back_widget.dart';
 import 'package:jibly/views/widgets/settings_card_widget.dart';
 import 'package:jibly/views/widgets/toggle_widget.dart';
@@ -71,11 +72,14 @@ class _ProfilePageState extends State<ProfilePage> {
       [
         Icons.history_outlined,
         "Task History",
-        Icon(
-          Icons.arrow_forward_ios,
-          color: AppColors.whiteColor,
-          size: 14,
-          fontWeight: FontWeight.bold,
+        GestureDetector(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder:(context) => const TaskHistoryPage(),)),
+          child: Icon(
+            Icons.arrow_forward_ios,
+            color: AppColors.whiteColor,
+            size: 14,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ],
     ];
