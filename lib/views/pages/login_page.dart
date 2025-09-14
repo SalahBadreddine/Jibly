@@ -1,10 +1,10 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
 import 'package:jibly/views/pages/Client/dashboard_page.dart';
+import 'package:jibly/views/pages/phone_login_page.dart';
 import 'package:jibly/views/widgets/arrow_back_widget.dart';
 import 'package:jibly/views/widgets/authentication_options_widget.dart';
 import 'package:jibly/views/widgets/authentication_textfield_widget.dart';
@@ -46,7 +46,7 @@ class _LoginPageState extends State<LoginPage> {
                       Text("Log in", style: KtextStyles.head),
                       Text(
                         "Welcome back",
-                        style: GoogleFonts.montserrat(
+                        style: TextStyle(
                           color: AppColors.whiteColor.withOpacity(0.6),
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
@@ -80,39 +80,45 @@ class _LoginPageState extends State<LoginPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Container(
-                        width: 140,
-                        height: 0.5,
-                        color: AppColors.whiteColor.withOpacity(0.2),
+                      Expanded(
+                        child: Container(
+                          height: 0.5,
+                          color: AppColors.whiteColor.withOpacity(0.2),
+                        ),
                       ),
+                      SizedBox(width: 10),
                       Text(
                         "or",
-                        style: GoogleFonts.inter(
+                        style: TextStyle(
                           color: AppColors.translucentWhite,
                           fontSize: 14,
                         ),
                       ),
-                      Container(
-                        width: 140,
-                        height: 0.5,
-                        color: AppColors.whiteColor.withOpacity(0.2),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Container(
+                          height: 0.5,
+                          color: AppColors.whiteColor.withOpacity(0.2),
+                        ),
                       ),
                     ],
                   ),
                   Column(
+                    spacing: 20,
                     children: [
                       AuthenticationOptionsWidget(
+                        onPressed: () {},
                         text: "Continue with Google",
                         image: "assets/images/google_logo.png",
                       ),
-                      SizedBox(height: 20),
                       AuthenticationOptionsWidget(
+                        onPressed: () => Navigator.push(context, MaterialPageRoute(builder:(context) => const PhoneLoginPage(),)),
                         text: "Continue with Phone",
                         image: "assets/images/phone.png",
                         isBold: true,
                       ),
-                      SizedBox(height: 20),
                       AuthenticationOptionsWidget(
+                        onPressed: () {},
                         text: "Continue with Facebook",
                         image: "assets/images/facebook_logo.png",
                       ),

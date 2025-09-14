@@ -7,13 +7,13 @@ class KtextStyles {
   static TextStyle head = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 40,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w700,
   );
 
   static TextStyle subtitle = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 28,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w700,
   );
 
   static TextStyle bodyEmphasized = TextStyle(
