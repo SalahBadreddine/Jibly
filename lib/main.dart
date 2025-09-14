@@ -14,9 +14,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Jibly',
       theme: ThemeData(
-        // TODO: define Futura as primary fontstyle
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        fontFamily: "Montserrat", // confirm if we're using this font 
+        fontFamily: "Futura", 
       ),
       initialRoute: "/onboarding",
       routes: {"/onboarding": (context) => const OnboardingPage()},

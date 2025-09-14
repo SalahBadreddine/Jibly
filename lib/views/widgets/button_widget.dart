@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gradient_borders/box_borders/gradient_box_border.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
 
@@ -22,57 +23,42 @@ class _ButtonWidgetState extends State<ButtonWidget> {
       onTapUp: (_) => setState(() => _isPressed = false),
       onTapCancel: () => setState(() => _isPressed = false),
       onTap: widget.onPressed,
-      child: Column(
+      child: Stack(
+        alignment: Alignment.bottomCenter,
         children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.symmetric(vertical: 12),
+          Container(
+            height: 44,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              gradient: RadialGradient(
-                center: Alignment(0.5, 0),
-                radius: 5,
+              border: GradientBoxBorder(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color.fromARGB(255, 227, 86, 252),
+                    AppColors.main500.withOpacity(0.3),
+                  ],
+                ),
+                width: 1,
+              ),
+              gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
                 colors: _isPressed
-                    ? [AppColors.purpleColor, AppColors.purpleColor]
-                    : [AppColors.purpleColor, AppColors.pinkColor],
-                stops: const [0, 1.0],
+                    ? [AppColors.main600, AppColors.main500]
+                    : [AppColors.main500, AppColors.main600],
               ),
               boxShadow: [
-                const BoxShadow(color: Color(0xFFFFACE4), blurRadius: 5),
-                const BoxShadow(
-                  color: Color(0xFF9375B6),
-                  blurRadius: 8,
-                  offset: const Offset(0, -1),
-                ),
                 BoxShadow(
-                  color: _isPressed
-                      ? const Color(0xFF000000).withOpacity(0.2)
-                      : const Color(0xFF000000).withOpacity(0.4),
-                  blurRadius: _isPressed ? 15 : 30,
-                  offset: const Offset(0, 30),
-                  spreadRadius: 1,
+                  color: Color(0xFFCC75DB),
+                  blurRadius: 10,
+                  spreadRadius: 0,
+                  offset: Offset(0, -5),
                 ),
               ],
             ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        const Color(0xFFFEC8F1).withOpacity(1),
-                        const Color(0xFFFEC8F1).withOpacity(0),
-                      ],
-                      stops: const [0.0, 0.4],
-                    ),
-                  ),
-                ),
-                Text(widget.text, style: KtextStyles.bodyEmphasized),
-              ],
+            child: Center(
+              child: Text(widget.text, style: KtextStyles.bodyEmphasized),
             ),
           ),
         ],

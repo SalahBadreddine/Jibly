@@ -155,7 +155,7 @@ class _LocationPageState extends State<LocationPage> {
             ),
           ),
         ),
-        SizedBox(height: 50,),
+        SizedBox(height: 50),
         ButtonWidget(text: "Find someone", onPressed: () {}),
       ],
     );

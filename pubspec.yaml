@@ -38,6 +38,7 @@ dependencies:
   font_awesome_flutter: ^10.10.0
   gradient_borders: ^1.0.2
   faker: ^2.2.0
+  blurrycontainer: ^2.1.0
 
 dev_dependencies:
   flutter_test:
@@ -80,6 +81,32 @@ flutter:
     - family: Montserrat
       fonts:
         - asset: assets/fonts/Montserrat-VariableFont_wght.ttf
+    - family: Futura
+      fonts:
+        - asset: assets/fonts/FutuBd.ttf
+          weight: 700
+        - asset: assets/fonts/FutuBdIt.ttf
+          weight: 700
+          style: italic
+        - asset: assets/fonts/FutuMd.ttf
+          weight: 500
+        - asset: assets/fonts/FutuMdIt.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/futura_bold.ttf
+          weight: 700
+        - asset: assets/fonts/Futura_Lt_BT.ttf
+          weight: 300
+        - asset: assets/fonts/FuturaBoldBT.ttf
+          weight: 700
+        - asset: assets/fonts/FuturaBoldItalicBT.ttf
+          weight: 700
+          style: italic
+        - asset: assets/fonts/FuturaMediumBT.ttf
+          weight: 500
+        - asset: assets/fonts/FuturaMediumItalicBT.ttf
+          weight: 500
+          style: italic
   #   - family: Trajan Pro
   #     fonts:
   #       - asset: fonts/TrajanPro.ttf

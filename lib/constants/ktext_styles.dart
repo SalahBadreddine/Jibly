@@ -1,39 +1,40 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+// in case we need to change the font style, we use this package:
+// import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 
 class KtextStyles {
-  static TextStyle head = GoogleFonts.montserrat(
+  static TextStyle head = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 40,
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle subtitle = GoogleFonts.montserrat(
+  static TextStyle subtitle = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 28,
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle bodyEmphasized = GoogleFonts.inter(
+  static TextStyle bodyEmphasized = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 17,
     fontWeight: FontWeight.w600,
   );
 
-  static TextStyle roleText = GoogleFonts.montserrat(
+  static TextStyle roleText = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 18,
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle hintText = GoogleFonts.montserrat(
+  static TextStyle hintText = TextStyle(
     color: AppColors.whiteColor.withOpacity(0.6),
     fontSize: 16,
     fontWeight: FontWeight.normal,
   );
 
-  static TextStyle UnderlinedhintText = GoogleFonts.montserrat(
+  static TextStyle UnderlinedhintText = TextStyle(
     color: AppColors.whiteColor.withOpacity(0.6),
     fontSize: 16,
     fontWeight: FontWeight.normal,
@@ -41,49 +42,49 @@ class KtextStyles {
     decorationColor: AppColors.whiteColor.withOpacity(0.6),
   );
 
-  static TextStyle bodyRegular = GoogleFonts.roboto(
+  static TextStyle bodyRegular = TextStyle(
     color: AppColors.whiteColor.withOpacity(0.6),
     fontSize: 17,
     fontWeight: FontWeight.w400,
   );
 
-  static TextStyle smalldescription = GoogleFonts.montserrat(
+  static TextStyle smalldescription = TextStyle(
     color: AppColors.whiteColor.withOpacity(0.6),
     fontSize: 13,
     fontWeight: FontWeight.normal,
   );
 
-   static TextStyle smalldescriptionBold = GoogleFonts.montserrat(
+   static TextStyle smalldescriptionBold = TextStyle(
     color: AppColors.whiteColor.withOpacity(0.6),
     fontSize: 13,
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle dashboardHead = GoogleFonts.montserrat(
+  static TextStyle dashboardHead = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 20,
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle cardTitle = GoogleFonts.montserrat(
+  static TextStyle cardTitle = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 24,
     fontWeight: FontWeight.bold,
   );
 
-  static TextStyle dateStyle = GoogleFonts.inter(
+  static TextStyle dateStyle = TextStyle(
     color: Color(0xFFA3A3B1),
     fontSize: 10,
     fontWeight: FontWeight.w500,
   );
 
-   static TextStyle fontNoteMedium = GoogleFonts.inter(
+   static TextStyle fontNoteMedium = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 14,
     fontWeight: FontWeight.w500,
   );
 
-  static TextStyle fontNoteRegular= GoogleFonts.inter(
+  static TextStyle fontNoteRegular= TextStyle(
     color: AppColors.whiteColor.withOpacity(0.6),
     fontSize: 14,
     fontWeight: FontWeight.w500,

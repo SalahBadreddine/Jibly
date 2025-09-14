@@ -46,9 +46,9 @@ class _NewRequestPageState extends State<NewRequestPage> {
             ),
           ),
           backgroundColor: Colors.transparent,
-          body: Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: SingleChildScrollView(
+          body: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -89,7 +89,7 @@ class _NewRequestPageState extends State<NewRequestPage> {
                               child: Center(
                                 child: Text(
                                   pageTitle.elementAt(index),
-                                  style: GoogleFonts.inter(
+                                  style: TextStyle(
                                     color: AppColors.whiteColor,
                                     fontSize: 14.5,
                                     fontWeight: FontWeight.w500,

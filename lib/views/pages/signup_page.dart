@@ -29,9 +29,9 @@ class _SignupPageState extends State<SignupPage> {
             child: Container(color: AppColors.blurColor.withOpacity(0.5)),
           ),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: SingleChildScrollView(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
