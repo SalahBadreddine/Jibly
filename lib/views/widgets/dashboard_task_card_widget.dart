@@ -12,17 +12,21 @@ class DashboardTaskCardWidget extends StatelessWidget {
   const DashboardTaskCardWidget({
     super.key,
     required this.icon,
-    required this.destination,
+    required this.servicetype,
+    required this.destination1,
+    required this.destination2,
     required this.delivery,
     required this.price,
-    required this.date,
+    required this.time,
   });
 
   final IconData icon;
-  final String destination;
+  final String servicetype;
+  final String destination1;
+  final String destination2;
   final String delivery;
-  final String price;
-  final String date;
+  final double price;
+  final String time;
 
   @override
   Widget build(BuildContext context) {
@@ -100,11 +104,7 @@ class DashboardTaskCardWidget extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Icon(
-                      FontAwesomeIcons.truckFast,
-                      size: 40,
-                      color: AppColors.main500,
-                    ),
+                    Icon(icon, size: 40, color: AppColors.main500),
                     // TODO: improve the gradient
                     Container(
                       width: 75,
@@ -156,7 +156,7 @@ class DashboardTaskCardWidget extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 5),
-                Text("Food Delivery", style: KtextStyles.b2MD),
+                Text(servicetype, style: KtextStyles.b2MD),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: Container(
@@ -194,7 +194,7 @@ class DashboardTaskCardWidget extends StatelessWidget {
                             AvatarWidget(radius: 25),
                             SizedBox(width: 5),
                             Text(
-                              "Delivery man",
+                              delivery,
                               style: TextStyle(
                                 color: AppColors.whiteColor,
                                 fontSize: 12,
@@ -207,7 +207,7 @@ class DashboardTaskCardWidget extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "Destination 1",
+                              destination1,
                               style: TextStyle(
                                 color: AppColors.whiteColor,
                                 fontSize: 12,
@@ -227,7 +227,7 @@ class DashboardTaskCardWidget extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              "Destination 2",
+                              destination2,
                               style: TextStyle(
                                 color: AppColors.whiteColor,
                                 fontSize: 12,
@@ -271,7 +271,7 @@ class DashboardTaskCardWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "1600.00 DA",
+                          "${price.toString()} DA",
                           style: TextStyle(
                             color: AppColors.main300,
                             fontSize: 14,
@@ -279,7 +279,7 @@ class DashboardTaskCardWidget extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          "14:46",
+                          time,
                           style: TextStyle(
                             color: AppColors.neutral300,
                             fontSize: 14,

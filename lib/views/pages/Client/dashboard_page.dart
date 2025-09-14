@@ -14,14 +14,35 @@ class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
   // to be changed later
   static const List<List<dynamic>> services = [
-    [FontAwesomeIcons.truckFast, "Request Delivery"],
-    [FontAwesomeIcons.receipt, "Pay Your Bill"],
-    [FontAwesomeIcons.listCheck, "Custom errand"],
-    [FontAwesomeIcons.listCheck, "Custom errand"],
+    [FontAwesomeIcons.boxOpen, "Custom Delivery"],
+    [FontAwesomeIcons.receipt, "Pay       Your Bill"], // ;)
+    [FontAwesomeIcons.cartShopping, "Grocery/Shopping"],
+    [FontAwesomeIcons.burger, "Food Delivery"],
   ];
 
   @override
   Widget build(BuildContext context) {
+    List<List<dynamic>> ongoingTasks = [
+      [
+        services.elementAt(0)[0],
+        services.elementAt(0)[1],
+        // TODO: add delivery man's image
+        "Amine",
+        "Ben Aknoun",
+        "Sidi Abdellah",
+        950.40,
+        "14:46",
+      ],
+      [
+        services.elementAt(3)[0],
+        services.elementAt(3)[1],
+        "Aymen",
+        "Biskra",
+        "Batna",
+        1600.00,
+        "14:46",
+      ],
+    ];
     return Stack(
       children: [
         Image.asset(
@@ -132,8 +153,8 @@ class DashboardPage extends StatelessWidget {
                                   boxShadow: [
                                     BoxShadow(
                                       color: AppColors.main500,
-                                      blurRadius: 120,
-                                      spreadRadius: 50,
+                                      blurRadius: 100,
+                                      spreadRadius: 70,
                                     ),
                                   ],
                                 ),
@@ -176,22 +197,17 @@ class DashboardPage extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       spacing: 25,
-                      children: [
-                        DashboardTaskCardWidget(
-                          icon: services.elementAt(0)[0],
-                          destination: "Ben Aknoun",
-                          delivery: "@delivery",
-                          price: "16.00",
-                          date: "06/09/2025",
+                      children: List.generate(ongoingTasks.length, (index) => 
+                      DashboardTaskCardWidget(
+                          icon: ongoingTasks.elementAt(index)[0],
+                          servicetype: ongoingTasks.elementAt(index)[1],
+                          delivery: ongoingTasks.elementAt(index)[2],
+                          destination1: ongoingTasks.elementAt(index)[3],
+                          destination2: ongoingTasks.elementAt(index)[4],
+                          price: ongoingTasks.elementAt(index)[5],
+                          time: ongoingTasks.elementAt(index)[6],
                         ),
-                        DashboardTaskCardWidget(
-                          icon: services.elementAt(1)[0],
-                          destination: "Staoueli",
-                          delivery: "@express@agency.dz",
-                          price: "27.00",
-                          date: "06/09/2025",
-                        ),
-                      ],
+                      )
                     ),
                   ),
                 ],

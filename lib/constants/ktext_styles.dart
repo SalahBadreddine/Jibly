@@ -67,7 +67,7 @@ class KtextStyles {
   );
 
   static TextStyle cardTitle = TextStyle(
-    color: AppColors.whiteColor,
+    color: Color(0xFFD6E6F2),
     fontSize: 24,
     fontWeight: FontWeight.bold,
   );
