@@ -54,7 +54,7 @@ class KtextStyles {
     fontWeight: FontWeight.normal,
   );
 
-   static TextStyle smalldescriptionBold = TextStyle(
+  static TextStyle smalldescriptionBold = TextStyle(
     color: AppColors.whiteColor.withOpacity(0.6),
     fontSize: 13,
     fontWeight: FontWeight.bold,
@@ -78,15 +78,28 @@ class KtextStyles {
     fontWeight: FontWeight.w500,
   );
 
-   static TextStyle fontNoteMedium = TextStyle(
+  static TextStyle fontNoteMedium = TextStyle(
     color: AppColors.whiteColor,
     fontSize: 14,
     fontWeight: FontWeight.w500,
   );
 
-  static TextStyle fontNoteRegular= TextStyle(
+  static TextStyle fontNoteRegular = TextStyle(
     color: AppColors.whiteColor.withOpacity(0.6),
     fontSize: 14,
     fontWeight: FontWeight.w500,
   );
+
+  static TextStyle caption1Regular = TextStyle(
+    color: AppColors.translucentWhite,
+    fontSize: 12,
+    fontWeight: FontWeight.w400
+  );
+
+  static TextStyle b2MD = TextStyle(
+    color: AppColors.whiteColor,
+    fontSize: 16,
+    fontWeight: FontWeight.w500
+  );
+  
 }
