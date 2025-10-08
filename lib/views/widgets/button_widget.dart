@@ -41,19 +41,19 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                 ),
                 width: 1,
               ),
-              gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
+              gradient: RadialGradient(
+                radius: 5,
                 colors: _isPressed
                     ? [AppColors.main600, AppColors.main500]
                     : [AppColors.main500, AppColors.main600],
+                stops: [0, 0.8],
               ),
               boxShadow: [
                 BoxShadow(
                   color: Color(0xFFCC75DB),
-                  blurRadius: 10,
+                  blurRadius: 30,
                   spreadRadius: 0,
-                  offset: Offset(0, -5),
+                  offset: Offset(0, -10),
                 ),
               ],
             ),

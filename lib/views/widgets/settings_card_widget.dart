@@ -60,34 +60,37 @@ class SettingsCardWidget extends StatelessWidget {
             settings.length,
             (index) => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        settings.elementAt(index)[0],
-                        color: logout
-                            ? AppColors.textError
-                            : AppColors.whiteColor,
-                        fontWeight: FontWeight.bold,
-                        size: 25,
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                        settings.elementAt(index)[1],
-                        style: GoogleFonts.montserrat(
+              child: GestureDetector(
+                onTap: settings.elementAt(index)[3],
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          settings.elementAt(index)[0],
                           color: logout
                               ? AppColors.textError
                               : AppColors.whiteColor,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.bold,
+                          size: 25,
                         ),
-                      ),
-                    ],
-                  ),
-                  settings.elementAt(index)[2],
-                ],
+                        SizedBox(width: 8),
+                        Text(
+                          settings.elementAt(index)[1],
+                          style: GoogleFonts.montserrat(
+                            color: logout
+                                ? AppColors.textError
+                                : AppColors.whiteColor,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    settings.elementAt(index)[2],
+                  ],
+                ),
               ),
             ),
           ),

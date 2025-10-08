@@ -48,21 +48,15 @@ class _TaskPageState extends State<TaskPage> {
                           color: Color(0xFF7B2CBF).withOpacity(0.1),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                            color: AppColors.whiteColor.withOpacity(
-                              0.15,
-                            ),
+                            color: AppColors.whiteColor.withOpacity(0.15),
                             width: 2,
                           ),
                         )
                       : BoxDecoration(
-                          color: AppColors.blackColor.withOpacity(
-                            0.7,
-                          ),
+                          color: AppColors.blackColor.withOpacity(0.7),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                            color: AppColors.whiteColor.withOpacity(
-                              0.25,
-                            ),
+                            color: AppColors.whiteColor.withOpacity(0.25),
                             width: 1,
                           ),
                         ),
@@ -74,9 +68,7 @@ class _TaskPageState extends State<TaskPage> {
                         height: 35,
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                            image: AssetImage(
-                              taskTypes.elementAt(index)[0],
-                            ),
+                            image: AssetImage(taskTypes.elementAt(index)[0]),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -161,7 +153,7 @@ class _TaskPageState extends State<TaskPage> {
           width: 117,
           height: 44,
           decoration: BoxDecoration(
-            color: AppColors.blackColor.withOpacity(0.4),
+            color: AppColors.whiteColor.withOpacity(0.1),
             borderRadius: BorderRadius.circular(10),
             // TODO: I'll create this const border styling once adjusted
             border: Border.all(
@@ -199,7 +191,9 @@ class _TaskPageState extends State<TaskPage> {
                   onTap: () => setState(() {
                     selectedPaymentMethod = index;
                   }),
-                  child: SelectionWidget(isSelected: selectedPaymentMethod == index),
+                  child: SelectionWidget(
+                    isSelected: selectedPaymentMethod == index,
+                  ),
                 ),
                 SizedBox(width: 8),
                 Text(

@@ -3,9 +3,9 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:gradient_borders/box_borders/gradient_box_border.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
-import 'package:jibly/views/pages/Client/new_request_page.dart';
 import 'package:jibly/views/pages/Client/profile_page.dart';
 import 'package:jibly/views/widgets/avatar_widget.dart';
 import 'package:jibly/views/widgets/dashboard_task_card_widget.dart';
@@ -100,91 +100,56 @@ class DashboardPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemCount: 4,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 16,
-                      crossAxisSpacing: 21,
-                    ),
-                    itemBuilder: (context, index) => GestureDetector(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const NewRequestPage(),
-                        ),
+                  SizedBox(height: 20),
+                  Container(
+                    height: 76,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: [
+                          AppColors.main500,
+                          AppColors.blackColor.withOpacity(0.8),
+                        ],
+                        stops: [0, 0.7],
                       ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadiusGeometry.circular(10),
-                        child: Stack(
+                      border: GradientBoxBorder(
+                        gradient: LinearGradient(
+                          begin: Alignment.centerRight,
+                          end: Alignment.centerLeft,
+                          colors: [
+                            AppColors.accent600,
+                            AppColors.accent600.withOpacity(0),
+                          ],
+                        ),
+                        width: 1,
+                      ),
+                    ),
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                color: AppColors.blackColor.withOpacity(0.4),
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                  color: AppColors.whiteColor.withOpacity(0.2),
-                                  width: 1,
-                                ),
-                                boxShadow: [
-                                  // drop
-                                  BoxShadow(
-                                    color: AppColors.blackColor.withOpacity(
-                                      0.15,
-                                    ),
-                                    blurRadius: 20,
-                                    offset: Offset(0, 20),
-                                    spreadRadius: 0,
-                                  ),
-                                ],
+                            Text(
+                              "Request Delivery",
+                              style: TextStyle(
+                                color: AppColors.blueWhite,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 25,
                               ),
                             ),
-                            Positioned(
-                              right: -150,
-                              top: -50,
-                              child: Container(
-                                width: 145,
-                                height: 151,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.main500,
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: AppColors.main500,
-                                      blurRadius: 100,
-                                      spreadRadius: 70,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(10.0),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    services.elementAt(index)[0],
-                                    color: AppColors.main500,
-                                    size: 60,
-                                  ),
-                                  SizedBox(height: 10),
-                                  Text(
-                                    services.elementAt(index)[1],
-                                    style: KtextStyles.cardTitle,
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ],
-                              ),
+                            Image.asset(
+                              "assets/images/moto-icon.png",
+                              height: 40,
                             ),
                           ],
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 40),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -197,8 +162,9 @@ class DashboardPage extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       spacing: 25,
-                      children: List.generate(ongoingTasks.length, (index) => 
-                      DashboardTaskCardWidget(
+                      children: List.generate(
+                        ongoingTasks.length,
+                        (index) => DashboardTaskCardWidget(
                           icon: ongoingTasks.elementAt(index)[0],
                           servicetype: ongoingTasks.elementAt(index)[1],
                           delivery: ongoingTasks.elementAt(index)[2],
@@ -207,9 +173,18 @@ class DashboardPage extends StatelessWidget {
                           price: ongoingTasks.elementAt(index)[5],
                           time: ongoingTasks.elementAt(index)[6],
                         ),
-                      )
+                      ),
                     ),
                   ),
+                  SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text("Popular Spots", style: KtextStyles.dashboardHead),
+                      Text("See all", style: KtextStyles.caption1Regular),
+                    ],
+                  ),
+                  
                 ],
               ),
             ),

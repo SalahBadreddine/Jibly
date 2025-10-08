@@ -28,66 +28,54 @@ class _ProfilePageState extends State<ProfilePage> {
       [
         Icons.notification_add,
         "Notifications",
-        GestureDetector(
-          onTap: () => setState(() {
-            notifToggle = !notifToggle;
-          }),
-          child: ToggleWidget(isToggled: notifToggle),
-        ),
+        ToggleWidget(isToggled: notifToggle),
+        () {},
       ],
       [
         Icons.dark_mode_outlined,
         "Dark Mode",
-        GestureDetector(
-          onTap: () => setState(() {
-            darkToggle = !darkToggle;
-          }),
-          child: ToggleWidget(isToggled: darkToggle),
-        ),
+        ToggleWidget(isToggled: darkToggle),
+        () {},
       ],
       [
         Icons.language_outlined,
         "Language",
-        GestureDetector(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const LanguagePage()),
-          ),
-          child: Row(
-            children: [
-              Text(
-                "English",
-                style: GoogleFonts.poppins(
-                  color: AppColors.whiteColor,
-                  fontSize: 12,
-                  fontWeight: FontWeight.normal,
-                ),
-              ),
-              SizedBox(width: 8),
-              Icon(
-                Icons.arrow_forward_ios,
+        Row(
+          children: [
+            Text(
+              "English",
+              style: GoogleFonts.poppins(
                 color: AppColors.whiteColor,
-                size: 14,
-                fontWeight: FontWeight.bold,
+                fontSize: 12,
+                fontWeight: FontWeight.normal,
               ),
-            ],
-          ),
+            ),
+            SizedBox(width: 8),
+            Icon(
+              Icons.arrow_forward_ios,
+              color: AppColors.whiteColor,
+              size: 14,
+              fontWeight: FontWeight.bold,
+            ),
+          ],
+        ),
+        () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const LanguagePage()),
         ),
       ],
       [
         Icons.history_outlined,
         "Task History",
-        GestureDetector(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const TaskHistoryPage()),
-          ),
-          child: Icon(
-            Icons.arrow_forward_ios,
-            color: AppColors.whiteColor,
-            size: 14,
-            fontWeight: FontWeight.bold,
-          ),
+        Icon(
+          Icons.arrow_forward_ios,
+          color: AppColors.whiteColor,
+          size: 14,
+          fontWeight: FontWeight.bold,
+        ),
+        () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const TaskHistoryPage()),
         ),
       ],
     ];
@@ -102,21 +90,20 @@ class _ProfilePageState extends State<ProfilePage> {
           size: 14,
           fontWeight: FontWeight.bold,
         ),
+        () {},
       ],
       [
         Icons.privacy_tip,
         "Privacy Policy",
-        GestureDetector(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const PrivacyPolicyPage()),
-          ),
-          child: Icon(
-            Icons.arrow_forward_ios,
-            color: AppColors.whiteColor,
-            size: 14,
-            fontWeight: FontWeight.bold,
-          ),
+        Icon(
+          Icons.arrow_forward_ios,
+          color: AppColors.whiteColor,
+          size: 14,
+          fontWeight: FontWeight.bold,
+        ),
+        () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const PrivacyPolicyPage()),
         ),
       ],
       [
@@ -128,6 +115,7 @@ class _ProfilePageState extends State<ProfilePage> {
           size: 14,
           fontWeight: FontWeight.bold,
         ),
+        () {},
       ],
       [
         Icons.star_border_outlined,
@@ -138,6 +126,7 @@ class _ProfilePageState extends State<ProfilePage> {
           size: 14,
           fontWeight: FontWeight.bold,
         ),
+        () {},
       ],
     ];
     return Stack(
@@ -280,6 +269,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     size: 14,
                                     fontWeight: FontWeight.bold,
                                   ),
+                                  () {},
                                 ],
                               ],
                               logout: true,
