@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
@@ -31,13 +32,17 @@ class _EditProfilePageState extends State<EditProfilePage> {
         Scaffold(
           appBar: AppBar(
             automaticallyImplyLeading: false,
-            leadingWidth: 75,
-            leading: Padding(
-              padding: const EdgeInsets.only(left: 20.0),
-              child: ArrowBackWidget(),
-            ),
             backgroundColor: Colors.transparent,
-            title: Text("Edit Profile", style: KtextStyles.dashboardHead),
+            title: Stack(
+              alignment: Alignment.center,
+              children: [
+                Text("Edit Profile", style: KtextStyles.dashboardHead),
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: ArrowBackWidget(),
+                ),
+              ],
+            ),
             centerTitle: true,
           ),
           backgroundColor: Colors.transparent,
@@ -81,17 +86,33 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 25,),
+                    SizedBox(height: 25),
                     EditProfileTextfieldWidget(
-                      title: "Country", 
+                      title: "Country",
                       initialValue: "Algeria",
                       fixedWidth: true,
-                      trailing: Icon(Icons.arrow_drop_down, color: AppColors.darkgray4, size: 30,),
+                      trailing: Icon(
+                        Icons.arrow_drop_down,
+                        color: AppColors.darkgray4,
+                        size: 30,
+                      ),
                     ),
-                    SizedBox(height: 25,),
-                    EditProfileTextfieldWidget(title: "Address", initialValue: "Ben Aknoun, Algiers, Algeria"),
-                    SizedBox(height: 25,),
-                    EditProfileTextfieldWidget(title: "Genre", initialValue: "Male", fixedWidth: true, trailing: Icon(Icons.arrow_drop_down, color: AppColors.darkgray4, size: 30,),)
+                    SizedBox(height: 25),
+                    EditProfileTextfieldWidget(
+                      title: "Address",
+                      initialValue: "Ben Aknoun, Algiers, Algeria",
+                    ),
+                    SizedBox(height: 25),
+                    EditProfileTextfieldWidget(
+                      title: "Genre",
+                      initialValue: "Male",
+                      fixedWidth: true,
+                      trailing: Icon(
+                        Icons.arrow_drop_down,
+                        color: AppColors.darkgray4,
+                        size: 30,
+                      ),
+                    ),
                   ],
                 ),
                 Padding(

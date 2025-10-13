@@ -35,8 +35,8 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color.fromARGB(255, 227, 86, 252),
-                    AppColors.main500.withOpacity(0.3),
+                    AppColors.whiteColor.withOpacity(0.2),
+                    AppColors.whiteColor.withOpacity(0),
                   ],
                 ),
                 width: 1,

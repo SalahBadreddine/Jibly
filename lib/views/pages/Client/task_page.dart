@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
+import 'package:jibly/views/pages/Client/add_item_page.dart';
 import 'package:jibly/views/widgets/button_widget.dart';
 import 'package:jibly/views/widgets/selection_widget.dart';
 
@@ -149,33 +150,36 @@ class _TaskPageState extends State<TaskPage> {
           itemCount: 2,
         ),
         SizedBox(height: 15),
-        Container(
-          width: 117,
-          height: 44,
-          decoration: BoxDecoration(
-            color: AppColors.whiteColor.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(10),
-            // TODO: I'll create this const border styling once adjusted
-            border: Border.all(
-              color: AppColors.whiteColor.withOpacity(0.2),
-              width: 1,
-            ),
-            boxShadow: [
-              // drop
-              BoxShadow(
-                color: AppColors.blackColor.withOpacity(0.1),
-                blurRadius: 10,
-                offset: Offset(0, 10),
-                spreadRadius: 10,
+        GestureDetector(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder:(context) => const AddItemPage(),)),
+          child: Container(
+            width: 117,
+            height: 44,
+            decoration: BoxDecoration(
+              color: AppColors.whiteColor.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(10),
+              // TODO: I'll create this const border styling once adjusted
+              border: Border.all(
+                color: AppColors.whiteColor.withOpacity(0.2),
+                width: 1,
               ),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Icon(Icons.add, color: AppColors.whiteColor, size: 18),
-              Text("Add items", style: KtextStyles.fontNoteMedium),
-            ],
+              boxShadow: [
+                // drop
+                BoxShadow(
+                  color: AppColors.blackColor.withOpacity(0.1),
+                  blurRadius: 10,
+                  offset: Offset(0, 10),
+                  spreadRadius: 10,
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Icon(Icons.add, color: AppColors.whiteColor, size: 18),
+                Text("Add items", style: KtextStyles.fontNoteMedium),
+              ],
+            ),
           ),
         ),
         SizedBox(height: 20),

@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:gradient_borders/box_borders/gradient_box_border.dart';
 import 'package:jibly/constants/app_colors.dart';
 import 'package:jibly/constants/ktext_styles.dart';
+import 'package:jibly/views/pages/Client/new_request_page.dart';
 import 'package:jibly/views/pages/Client/profile_page.dart';
 import 'package:jibly/views/widgets/avatar_widget.dart';
 import 'package:jibly/views/widgets/dashboard_task_card_widget.dart';
@@ -101,50 +102,53 @@ class DashboardPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 20),
-                  Container(
-                    height: 76,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        colors: [
-                          AppColors.main500,
-                          AppColors.blackColor.withOpacity(0.8),
-                        ],
-                        stops: [0, 0.7],
-                      ),
-                      border: GradientBoxBorder(
+                  GestureDetector(
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder:(context) => const NewRequestPage(),)),
+                    child: Container(
+                      height: 76,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
                         gradient: LinearGradient(
-                          begin: Alignment.centerRight,
-                          end: Alignment.centerLeft,
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
                           colors: [
-                            AppColors.accent600,
-                            AppColors.accent600.withOpacity(0),
+                            AppColors.main500,
+                            AppColors.blackColor.withOpacity(0.8),
                           ],
+                          stops: [0, 0.7],
                         ),
-                        width: 1,
+                        border: GradientBoxBorder(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerRight,
+                            end: Alignment.centerLeft,
+                            colors: [
+                              AppColors.accent600,
+                              AppColors.accent600.withOpacity(0),
+                            ],
+                          ),
+                          width: 1,
+                        ),
                       ),
-                    ),
-                    child: Center(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              "Request Delivery",
-                              style: TextStyle(
-                                color: AppColors.blueWhite,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 25,
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Request Delivery",
+                                style: TextStyle(
+                                  color: AppColors.blueWhite,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 25,
+                                ),
                               ),
-                            ),
-                            Image.asset(
-                              "assets/images/moto-icon.png",
-                              height: 40,
-                            ),
-                          ],
+                              Image.asset(
+                                "assets/images/moto-icon.png",
+                                height: 40,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

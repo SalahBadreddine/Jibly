@@ -46,11 +46,11 @@ class OnboardingPage extends StatelessWidget {
                         style: KtextStyles.subtitle,
                         textAlign: TextAlign.center,
                       ),
-                      SizedBox(height: 15),
+                      SizedBox(height: 20),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20.0),
                         child: ButtonWidget(
-                          text: "Get Started ->",
+                          text: "Get Started",
                           onPressed: () => Navigator.push(
                             context,
                             MaterialPageRoute(
