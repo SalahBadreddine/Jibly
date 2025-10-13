@@ -240,8 +240,7 @@ class _AddItemPageState extends State<AddItemPage> {
                   ),
                 ),
                 const SizedBox(height: 15),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.45,
+                Expanded(
                   child: GridView.builder(
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
@@ -339,15 +338,6 @@ class _AddItemPageState extends State<AddItemPage> {
                   ),
                 ),
                 SizedBox(height: 30),
-                Text(
-                  "Didn’t find your item ?",
-                  style: TextStyle(
-                    color: AppColors.whiteColor,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                SizedBox(height: 10),
               ],
             ),
           ),
